@@ -1,0 +1,32 @@
+package defpackage;
+
+import android.content.Context;
+import android.media.MediaScannerConnection;
+import android.net.Uri;
+import android.text.TextUtils;
+
+/* loaded from: classes2.dex */
+public class nl1 implements MediaScannerConnection.MediaScannerConnectionClient {
+    public final MediaScannerConnection a;
+    public final String b;
+
+    public nl1(Context context, String str) {
+        this.b = str;
+        MediaScannerConnection mediaScannerConnection = new MediaScannerConnection(context.getApplicationContext(), this);
+        this.a = mediaScannerConnection;
+        mediaScannerConnection.connect();
+    }
+
+    @Override // android.media.MediaScannerConnection.MediaScannerConnectionClient
+    public void onMediaScannerConnected() {
+        if (TextUtils.isEmpty(this.b)) {
+            return;
+        }
+        this.a.scanFile(this.b, null);
+    }
+
+    @Override // android.media.MediaScannerConnection.OnScanCompletedListener
+    public void onScanCompleted(String str, Uri uri) {
+        this.a.disconnect();
+    }
+}

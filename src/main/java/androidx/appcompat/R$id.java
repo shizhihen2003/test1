@@ -1,0 +1,86 @@
+package androidx.appcompat;
+
+/* loaded from: classes.dex */
+public final class R$id {
+    public static int action_bar = 2131296322;
+    public static int action_bar_activity_content = 2131296323;
+    public static int action_bar_container = 2131296324;
+    public static int action_bar_root = 2131296325;
+    public static int action_bar_spinner = 2131296326;
+    public static int action_bar_subtitle = 2131296327;
+    public static int action_bar_title = 2131296328;
+    public static int action_context_bar = 2131296330;
+    public static int action_menu_divider = 2131296333;
+    public static int action_menu_presenter = 2131296334;
+    public static int action_mode_bar = 2131296335;
+    public static int action_mode_bar_stub = 2131296336;
+    public static int action_mode_close_button = 2131296337;
+    public static int activity_chooser_view_content = 2131296340;
+    public static int add = 2131296342;
+    public static int alertTitle = 2131296349;
+    public static int buttonPanel = 2131296403;
+    public static int checkbox = 2131296422;
+    public static int checked = 2131296423;
+    public static int content = 2131296453;
+    public static int contentPanel = 2131296454;
+    public static int custom = 2131296473;
+    public static int customPanel = 2131296474;
+    public static int decor_content_parent = 2131296479;
+    public static int default_activity_button = 2131296480;
+    public static int edit_query = 2131296514;
+    public static int expand_activities_button = 2131296540;
+    public static int expanded_menu = 2131296541;
+    public static int group_divider = 2131296582;
+    public static int home = 2131296589;
+    public static int icon = 2131296594;
+    public static int image = 2131296600;
+    public static int listMode = 2131296691;
+    public static int list_item = 2131296692;
+    public static int message = 2131296733;
+    public static int multiply = 2131296773;
+    public static int none = 2131296791;
+    public static int normal = 2131296792;
+    public static int off = 2131296798;
+    public static int on = 2131296799;
+    public static int parentPanel = 2131296811;
+    public static int progress_circular = 2131296836;
+    public static int progress_horizontal = 2131296837;
+    public static int radio = 2131296855;
+    public static int screen = 2131296906;
+    public static int scrollIndicatorDown = 2131296908;
+    public static int scrollIndicatorUp = 2131296909;
+    public static int scrollView = 2131296910;
+    public static int search_badge = 2131296915;
+    public static int search_bar = 2131296916;
+    public static int search_button = 2131296918;
+    public static int search_close_btn = 2131296919;
+    public static int search_edit_frame = 2131296920;
+    public static int search_go_btn = 2131296921;
+    public static int search_mag_icon = 2131296922;
+    public static int search_plate = 2131296923;
+    public static int search_src_text = 2131296924;
+    public static int search_voice_btn = 2131296938;
+    public static int select_dialog_listview = 2131296941;
+    public static int shortcut = 2131296946;
+    public static int spacer = 2131296965;
+    public static int split_action_bar = 2131296968;
+    public static int src_atop = 2131296973;
+    public static int src_in = 2131296974;
+    public static int src_over = 2131296975;
+    public static int submenuarrow = 2131296997;
+    public static int submit_area = 2131296998;
+    public static int tabMode = 2131297002;
+    public static int textSpacerNoButtons = 2131297022;
+    public static int textSpacerNoTitle = 2131297023;
+    public static int title = 2131297084;
+    public static int titleDividerNoCustom = 2131297085;
+    public static int title_template = 2131297088;
+    public static int topPanel = 2131297098;
+    public static int unchecked = 2131297225;
+    public static int uniform = 2131297226;
+    public static int up = 2131297228;
+    public static int wrap_content = 2131297263;
+
+    private R$id() {
+    }
+}

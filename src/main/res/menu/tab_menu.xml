@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/tab_home"
+        android:id="@+id/tab_home"
+        android:title="@string/tab_home"/>
+    <item
+        android:icon="@drawable/tab_friends"
+        android:id="@+id/tab_friend"
+        android:title="@string/tab_friend"/>
+    <item
+        android:icon="@drawable/tab_profile"
+        android:id="@+id/tab_profile"
+        android:title="@string/tab_profile"/>
+</menu>

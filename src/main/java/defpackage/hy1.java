@@ -1,0 +1,112 @@
+package defpackage;
+
+import android.content.res.Resources;
+import android.os.Build;
+import android.util.LongSparseArray;
+import java.lang.reflect.Field;
+
+/* loaded from: classes.dex */
+public abstract class hy1 {
+    public static Field a;
+    public static boolean b;
+    public static Class c;
+    public static boolean d;
+    public static Field e;
+    public static boolean f;
+    public static Field g;
+    public static boolean h;
+
+    public static class a {
+        public static void a(LongSparseArray longSparseArray) {
+            longSparseArray.clear();
+        }
+    }
+
+    public static void a(Resources resources) throws IllegalAccessException, NoSuchFieldException, SecurityException, IllegalArgumentException {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return;
+        }
+        b(resources);
+    }
+
+    public static void b(Resources resources) throws IllegalAccessException, NoSuchFieldException, SecurityException, IllegalArgumentException {
+        Object obj;
+        if (!h) {
+            try {
+                Field declaredField = Resources.class.getDeclaredField("mResourcesImpl");
+                g = declaredField;
+                declaredField.setAccessible(true);
+            } catch (NoSuchFieldException unused) {
+            }
+            h = true;
+        }
+        Field field = g;
+        if (field == null) {
+            return;
+        }
+        Object obj2 = null;
+        try {
+            obj = field.get(resources);
+        } catch (IllegalAccessException unused2) {
+            obj = null;
+        }
+        if (obj == null) {
+            return;
+        }
+        if (!b) {
+            try {
+                Field declaredField2 = obj.getClass().getDeclaredField("mDrawableCache");
+                a = declaredField2;
+                declaredField2.setAccessible(true);
+            } catch (NoSuchFieldException unused3) {
+            }
+            b = true;
+        }
+        Field field2 = a;
+        if (field2 != null) {
+            try {
+                obj2 = field2.get(obj);
+            } catch (IllegalAccessException unused4) {
+            }
+        }
+        if (obj2 != null) {
+            c(obj2);
+        }
+    }
+
+    public static void c(Object obj) throws NoSuchFieldException, SecurityException {
+        LongSparseArray longSparseArray;
+        if (!d) {
+            try {
+                c = Class.forName("android.content.res.ThemedResourceCache");
+            } catch (ClassNotFoundException unused) {
+            }
+            d = true;
+        }
+        Class cls = c;
+        if (cls == null) {
+            return;
+        }
+        if (!f) {
+            try {
+                Field declaredField = cls.getDeclaredField("mUnthemedEntries");
+                e = declaredField;
+                declaredField.setAccessible(true);
+            } catch (NoSuchFieldException unused2) {
+            }
+            f = true;
+        }
+        Field field = e;
+        if (field == null) {
+            return;
+        }
+        try {
+            longSparseArray = (LongSparseArray) field.get(obj);
+        } catch (IllegalAccessException unused3) {
+            longSparseArray = null;
+        }
+        if (longSparseArray != null) {
+            a.a(longSparseArray);
+        }
+    }
+}

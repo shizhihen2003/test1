@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="pr_fr_type">
+        <item>必现</item>
+        <item>偶现</item>
+    </array>
+    <array name="tv_type">
+        <item>签到bug</item>
+        <item>Ui fix</item>
+        <item>功能add</item>
+    </array>
+</resources>

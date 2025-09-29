@@ -1,0 +1,112 @@
+package io.reactivex.internal.subscribers;
+
+import defpackage.i82;
+import defpackage.j82;
+import io.reactivex.FlowableSubscriber;
+import io.reactivex.exceptions.Exceptions;
+import io.reactivex.internal.fuseable.QueueSubscription;
+import io.reactivex.internal.subscriptions.SubscriptionHelper;
+import io.reactivex.plugins.RxJavaPlugins;
+
+/* loaded from: classes2.dex */
+public abstract class BasicFuseableSubscriber<T, R> implements FlowableSubscriber<T>, QueueSubscription<R> {
+    protected boolean done;
+    protected final i82 downstream;
+    protected QueueSubscription<T> qs;
+    protected int sourceMode;
+    protected j82 upstream;
+
+    public BasicFuseableSubscriber(i82 i82Var) {
+        this.downstream = i82Var;
+    }
+
+    public void afterDownstream() {
+    }
+
+    public boolean beforeDownstream() {
+        return true;
+    }
+
+    @Override // io.reactivex.internal.fuseable.QueueSubscription, defpackage.j82
+    public void cancel() {
+        this.upstream.cancel();
+    }
+
+    public void clear() {
+        this.qs.clear();
+    }
+
+    public final void fail(Throwable th) {
+        Exceptions.throwIfFatal(th);
+        this.upstream.cancel();
+        onError(th);
+    }
+
+    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    public boolean isEmpty() {
+        return this.qs.isEmpty();
+    }
+
+    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    public final boolean offer(R r) {
+        throw new UnsupportedOperationException("Should not be called!");
+    }
+
+    @Override // io.reactivex.FlowableSubscriber, defpackage.i82
+    public void onComplete() {
+        if (this.done) {
+            return;
+        }
+        this.done = true;
+        this.downstream.onComplete();
+    }
+
+    @Override // io.reactivex.FlowableSubscriber, defpackage.i82
+    public void onError(Throwable th) {
+        if (this.done) {
+            RxJavaPlugins.onError(th);
+        } else {
+            this.done = true;
+            this.downstream.onError(th);
+        }
+    }
+
+    @Override // io.reactivex.FlowableSubscriber, defpackage.i82
+    public abstract /* synthetic */ void onNext(Object obj);
+
+    @Override // io.reactivex.FlowableSubscriber, defpackage.i82
+    public final void onSubscribe(j82 j82Var) {
+        if (SubscriptionHelper.validate(this.upstream, j82Var)) {
+            this.upstream = j82Var;
+            if (j82Var instanceof QueueSubscription) {
+                this.qs = (QueueSubscription) j82Var;
+            }
+            if (beforeDownstream()) {
+                this.downstream.onSubscribe(this);
+                afterDownstream();
+            }
+        }
+    }
+
+    @Override // io.reactivex.internal.fuseable.QueueSubscription, defpackage.j82
+    public void request(long j) {
+        this.upstream.request(j);
+    }
+
+    public final int transitiveBoundaryFusion(int i) {
+        QueueSubscription<T> queueSubscription = this.qs;
+        if (queueSubscription == null || (i & 4) != 0) {
+            return 0;
+        }
+        int iRequestFusion = queueSubscription.requestFusion(i);
+        if (iRequestFusion != 0) {
+            this.sourceMode = iRequestFusion;
+        }
+        return iRequestFusion;
+    }
+
+    @Override // io.reactivex.internal.fuseable.SimpleQueue
+    public final boolean offer(R r, R r2) {
+        throw new UnsupportedOperationException("Should not be called!");
+    }
+}

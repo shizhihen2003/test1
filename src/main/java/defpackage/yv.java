@@ -1,0 +1,282 @@
+package defpackage;
+
+import defpackage.m52;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+
+/* loaded from: classes.dex */
+public class yv {
+    public int b;
+    public boolean c;
+    public final aw d;
+    public final b e;
+    public yv f;
+    public m52 i;
+    public HashSet a = null;
+    public int g = 0;
+    public int h = Integer.MIN_VALUE;
+
+    public static /* synthetic */ class a {
+        public static final /* synthetic */ int[] a;
+
+        static {
+            int[] iArr = new int[b.values().length];
+            a = iArr;
+            try {
+                iArr[b.CENTER.ordinal()] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+            try {
+                a[b.LEFT.ordinal()] = 2;
+            } catch (NoSuchFieldError unused2) {
+            }
+            try {
+                a[b.RIGHT.ordinal()] = 3;
+            } catch (NoSuchFieldError unused3) {
+            }
+            try {
+                a[b.TOP.ordinal()] = 4;
+            } catch (NoSuchFieldError unused4) {
+            }
+            try {
+                a[b.BOTTOM.ordinal()] = 5;
+            } catch (NoSuchFieldError unused5) {
+            }
+            try {
+                a[b.BASELINE.ordinal()] = 6;
+            } catch (NoSuchFieldError unused6) {
+            }
+            try {
+                a[b.CENTER_X.ordinal()] = 7;
+            } catch (NoSuchFieldError unused7) {
+            }
+            try {
+                a[b.CENTER_Y.ordinal()] = 8;
+            } catch (NoSuchFieldError unused8) {
+            }
+            try {
+                a[b.NONE.ordinal()] = 9;
+            } catch (NoSuchFieldError unused9) {
+            }
+        }
+    }
+
+    public enum b {
+        NONE,
+        LEFT,
+        TOP,
+        RIGHT,
+        BOTTOM,
+        BASELINE,
+        CENTER,
+        CENTER_X,
+        CENTER_Y
+    }
+
+    public yv(aw awVar, b bVar) {
+        this.d = awVar;
+        this.e = bVar;
+    }
+
+    public boolean a(yv yvVar, int i) {
+        return b(yvVar, i, Integer.MIN_VALUE, false);
+    }
+
+    public boolean b(yv yvVar, int i, int i2, boolean z) {
+        if (yvVar == null) {
+            q();
+            return true;
+        }
+        if (!z && !p(yvVar)) {
+            return false;
+        }
+        this.f = yvVar;
+        if (yvVar.a == null) {
+            yvVar.a = new HashSet();
+        }
+        HashSet hashSet = this.f.a;
+        if (hashSet != null) {
+            hashSet.add(this);
+        }
+        this.g = i;
+        this.h = i2;
+        return true;
+    }
+
+    public void c(int i, ArrayList arrayList, po2 po2Var) {
+        HashSet hashSet = this.a;
+        if (hashSet != null) {
+            Iterator it = hashSet.iterator();
+            while (it.hasNext()) {
+                qk0.a(((yv) it.next()).d, i, arrayList, po2Var);
+            }
+        }
+    }
+
+    public HashSet d() {
+        return this.a;
+    }
+
+    public int e() {
+        if (this.c) {
+            return this.b;
+        }
+        return 0;
+    }
+
+    public int f() {
+        yv yvVar;
+        if (this.d.X() == 8) {
+            return 0;
+        }
+        return (this.h == Integer.MIN_VALUE || (yvVar = this.f) == null || yvVar.d.X() != 8) ? this.g : this.h;
+    }
+
+    public final yv g() {
+        switch (a.a[this.e.ordinal()]) {
+            case 1:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+                return null;
+            case 2:
+                return this.d.S;
+            case 3:
+                return this.d.Q;
+            case 4:
+                return this.d.T;
+            case 5:
+                return this.d.R;
+            default:
+                throw new AssertionError(this.e.name());
+        }
+    }
+
+    public aw h() {
+        return this.d;
+    }
+
+    public m52 i() {
+        return this.i;
+    }
+
+    public yv j() {
+        return this.f;
+    }
+
+    public b k() {
+        return this.e;
+    }
+
+    public boolean l() {
+        HashSet hashSet = this.a;
+        if (hashSet == null) {
+            return false;
+        }
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            if (((yv) it.next()).g().o()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean m() {
+        HashSet hashSet = this.a;
+        return hashSet != null && hashSet.size() > 0;
+    }
+
+    public boolean n() {
+        return this.c;
+    }
+
+    public boolean o() {
+        return this.f != null;
+    }
+
+    public boolean p(yv yvVar) {
+        if (yvVar == null) {
+            return false;
+        }
+        b bVarK = yvVar.k();
+        b bVar = this.e;
+        if (bVarK == bVar) {
+            return bVar != b.BASELINE || (yvVar.h().b0() && h().b0());
+        }
+        switch (a.a[bVar.ordinal()]) {
+            case 1:
+                return (bVarK == b.BASELINE || bVarK == b.CENTER_X || bVarK == b.CENTER_Y) ? false : true;
+            case 2:
+            case 3:
+                boolean z = bVarK == b.LEFT || bVarK == b.RIGHT;
+                if (yvVar.h() instanceof uk0) {
+                    return z || bVarK == b.CENTER_X;
+                }
+                return z;
+            case 4:
+            case 5:
+                boolean z2 = bVarK == b.TOP || bVarK == b.BOTTOM;
+                if (yvVar.h() instanceof uk0) {
+                    return z2 || bVarK == b.CENTER_Y;
+                }
+                return z2;
+            case 6:
+                return (bVarK == b.LEFT || bVarK == b.RIGHT) ? false : true;
+            case 7:
+            case 8:
+            case 9:
+                return false;
+            default:
+                throw new AssertionError(this.e.name());
+        }
+    }
+
+    public void q() {
+        HashSet hashSet;
+        yv yvVar = this.f;
+        if (yvVar != null && (hashSet = yvVar.a) != null) {
+            hashSet.remove(this);
+            if (this.f.a.size() == 0) {
+                this.f.a = null;
+            }
+        }
+        this.a = null;
+        this.f = null;
+        this.g = 0;
+        this.h = Integer.MIN_VALUE;
+        this.c = false;
+        this.b = 0;
+    }
+
+    public void r() {
+        this.c = false;
+        this.b = 0;
+    }
+
+    public void s(gh ghVar) {
+        m52 m52Var = this.i;
+        if (m52Var == null) {
+            this.i = new m52(m52.a.UNRESTRICTED, null);
+        } else {
+            m52Var.e();
+        }
+    }
+
+    public void t(int i) {
+        this.b = i;
+        this.c = true;
+    }
+
+    public String toString() {
+        return this.d.v() + ":" + this.e.toString();
+    }
+
+    public void u(int i) {
+        if (o()) {
+            this.h = i;
+        }
+    }
+}

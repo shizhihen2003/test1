@@ -1,0 +1,6 @@
+package com.facebook.cache.common;
+
+/* loaded from: classes.dex */
+public interface HasDebugData {
+    String getDebugData();
+}
